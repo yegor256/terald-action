@@ -2,7 +2,7 @@
   "author": "Yegor Bugayenko <yegor256@gmail.com> (https://www.yegor256.com/)",
   "description": "A GitHub Action that reports failed and recovered CI builds to Telegram",
   "devDependencies": {
-    "@eslint/js": "^10.0.0",
+    "@eslint/js": "^10.2.0",
     "eslint": "10.16.0",
     "hamjest": "4.1.2",
     "mocha": "12.0.3"
@@ -33,5 +33,5 @@
     "eslint": "eslint",
     "test": "mocha"
   },
-  "version": "0.0.0"
+  "version": "0.2.0"
 }
