@@ -104,6 +104,43 @@ it('reports recovery when the previous run failed', async () => {
   assertThat('The recovery was not noticed', recovered, is(true));
 });
 
+it('reports recovery when the previous run timed out', async () => {
+  const id = random();
+  const flow = random();
+  const fake = new Fake({
+    [`/repos/to/rec${id}/actions/runs/${id}/jobs?per_page=100`]: {
+      'jobs': [{ 'conclusion': 'success', 'steps': [] }]
+    },
+    [`/repos/to/rec${id}/actions/runs/${id}`]: { 'head_branch': 'dev', 'workflow_id': flow },
+    [`/repos/to/rec${id}/actions/workflows/${flow}/runs?branch=dev&per_page=100`]: {
+      'workflow_runs': [
+        { 'conclusion': 'success', 'id': id + 1 },
+        { 'conclusion': null, id },
+        {
+          'conclusion': 'timed_out',
+          'id': id - 3,
+          'run_started_at': '2026-04-01T12:00:00Z'
+        },
+        { 'conclusion': 'success', 'id': id - 7 }
+      ]
+    }
+  });
+  const run = new Run(new Repo(await fake.start(), `to/rec${id}`, 'a1'), id);
+  const [recovered, failures, since] = await Promise.all([
+    run.recovered(),
+    run.failures(),
+    run.since()
+  ]);
+  await fake.stop();
+  assertThat('The recovery after a timeout was not noticed', recovered, is(true));
+  assertThat('The timed out run was not counted as a failure', failures, is(1));
+  assertThat(
+    'The start date of the timeout streak was wrong',
+    since.toISOString(),
+    is('2026-04-01T12:00:00.000Z')
+  );
+});
+
 it('denies recovery when the previous run succeeded', async () => {
   const id = random();
   const flow = random();
