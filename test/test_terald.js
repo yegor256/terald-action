@@ -54,10 +54,7 @@ it('announces the failure of the build', async () => {
     'The failure was not announced',
     JSON.parse(fake.hits().find((hit) => hit.path === '/bottg/sendMessage').body).text,
     containsString(
-      [
-        `\`mvn\` workflow of \`ab/c${id}\``,
-        `just [failed](https://github.example/ab/c${id}/actions/runs/${id})`
-      ].join(' ')
+      `of \`ab/c${id}\` just [failed](https://github.example/ab/c${id}/actions/runs/${id})`
     )
   );
 });
@@ -123,6 +120,28 @@ it('announces the number of failures before the recovery', async () => {
     'The number of failures was not announced',
     JSON.parse(fake.hits().find((hit) => hit.path === '/bottg/sendMessage').body).text,
     containsString('s, after 2 failures since 22-Dec-2026')
+  );
+});
+
+it('announces the last three digits of the run', async () => {
+  const id = random();
+  const fake = new Fake({
+    '/bottg/sendMessage': { 'ok': true },
+    [`/repos/q/w${id}/actions/runs/${id}/jobs?per_page=100`]: {
+      'jobs': [{ 'conclusion': 'failure', 'steps': [] }]
+    },
+    [`/repos/q/w${id}/actions/runs/${id}`]: { 'run_started_at': new Date().toISOString() }
+  });
+  await launch(await fake.start(), {
+    'GITHUB_REPOSITORY': `q/w${id}`,
+    'GITHUB_RUN_ID': `${id}`,
+    'GITHUB_WORKFLOW': 'rake'
+  });
+  await fake.stop();
+  assertThat(
+    'The last three digits of the run were not announced',
+    JSON.parse(fake.hits().find((hit) => hit.path === '/bottg/sendMessage').body).text,
+    containsString(`\`rake\` workflow \`..${String(id).slice(-3)}\` of \`q/w${id}\``)
   );
 });
 

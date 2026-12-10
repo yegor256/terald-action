@@ -50,7 +50,8 @@ const log = (line) => process.stdout.write(`${line}\n`);
   const report = async (verb, emoji, tail = '') => {
     await chat.post(
       [
-        `${emoji} The \`${process.env.GITHUB_WORKFLOW}\` workflow of \`${repo}\``,
+        `${emoji} The \`${process.env.GITHUB_WORKFLOW}\` workflow`,
+        `\`..${String(id).slice(-3)}\` of \`${repo}\``,
         `just [${verb}](${process.env.GITHUB_SERVER_URL}/${repo}/actions/runs/${id})`,
         `in ${duration(await run.seconds())}${tail}`
       ].join(' ')
