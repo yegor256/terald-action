@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v7
       - run: make
       - if: always()
-        uses: yegor256/terald-action@0.1.0
+        uses: yegor256/terald-action@0.2.0
         with:
           token: ${{ secrets.TELEGRAM_TOKEN }}
           chat: ${{ secrets.TELEGRAM_CHAT }}
@@ -52,7 +52,7 @@ jobs:
     permissions:
       actions: read
     steps:
-      - uses: yegor256/terald-action@0.1.0
+      - uses: yegor256/terald-action@0.2.0
         with:
           token: ${{ secrets.TELEGRAM_TOKEN }}
           chat: ${{ secrets.TELEGRAM_CHAT }}
