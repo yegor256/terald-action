@@ -60,7 +60,8 @@ class Run {
       ].join('')
     );
     const previous = runs.filter(
-      (item) => item.id < this.#id && ['failure', 'success'].includes(item.conclusion)
+      (item) => item.id < this.#id &&
+        ['failure', 'timed_out', 'success'].includes(item.conclusion)
     );
     const end = previous.findIndex((item) => item.conclusion === 'success');
     if (end === -1) {
