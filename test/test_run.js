@@ -13,7 +13,7 @@ const random = () => Math.floor(Math.random() * 1000000) + 1000;
 it('reports failure when one of the jobs failed', async () => {
   const id = random();
   const fake = new Fake({
-    [`/repos/yegor256/abc${id}/actions/runs/${id}/jobs?per_page=100`]: {
+    [`/repos/yegor256/abc${id}/actions/runs/${id}/jobs?per_page=100&page=1`]: {
       'jobs': [{ 'conclusion': 'success', 'steps': [] }, { 'conclusion': 'failure', 'steps': [] }]
     }
   });
@@ -26,7 +26,7 @@ it('reports failure when one of the jobs failed', async () => {
 it('reports failure when a step of the running job failed', async () => {
   const id = random();
   const fake = new Fake({
-    [`/repos/foo/bar-${id}/actions/runs/${id}/jobs?per_page=100`]: {
+    [`/repos/foo/bar-${id}/actions/runs/${id}/jobs?per_page=100&page=1`]: {
       'jobs': [
         {
           'conclusion': null,
@@ -43,7 +43,7 @@ it('reports failure when a step of the running job failed', async () => {
 it('reports failure when one of the jobs timed out', async () => {
   const id = random();
   const fake = new Fake({
-    [`/repos/q/w${id}/actions/runs/${id}/jobs?per_page=100`]: {
+    [`/repos/q/w${id}/actions/runs/${id}/jobs?per_page=100&page=1`]: {
       'jobs': [{ 'conclusion': 'timed_out', 'steps': [] }]
     }
   });
@@ -55,7 +55,7 @@ it('reports failure when one of the jobs timed out', async () => {
 it('denies failure when all jobs succeeded', async () => {
   const id = random();
   const fake = new Fake({
-    [`/repos/xy/z_${id}/actions/runs/${id}/jobs?per_page=100`]: {
+    [`/repos/xy/z_${id}/actions/runs/${id}/jobs?per_page=100&page=1`]: {
       'jobs': [
         { 'conclusion': 'success', 'steps': [{ 'conclusion': 'success' }] },
         { 'conclusion': null, 'steps': [{ 'conclusion': 'skipped' }, { 'conclusion': null }] }
@@ -84,7 +84,7 @@ it('reports recovery when the previous run failed', async () => {
   const id = random();
   const flow = random();
   const fake = new Fake({
-    [`/repos/me/r${id}/actions/runs/${id}/jobs?per_page=100`]: {
+    [`/repos/me/r${id}/actions/runs/${id}/jobs?per_page=100&page=1`]: {
       'jobs': [{ 'conclusion': 'success', 'steps': [] }]
     },
     [`/repos/me/r${id}/actions/runs/${id}`]: { 'head_branch': 'fix/some', 'workflow_id': flow },
@@ -108,7 +108,7 @@ it('reports recovery when the previous run timed out', async () => {
   const id = random();
   const flow = random();
   const fake = new Fake({
-    [`/repos/to/rec${id}/actions/runs/${id}/jobs?per_page=100`]: {
+    [`/repos/to/rec${id}/actions/runs/${id}/jobs?per_page=100&page=1`]: {
       'jobs': [{ 'conclusion': 'success', 'steps': [] }]
     },
     [`/repos/to/rec${id}/actions/runs/${id}`]: { 'head_branch': 'dev', 'workflow_id': flow },
@@ -145,7 +145,7 @@ it('denies recovery when the previous run succeeded', async () => {
   const id = random();
   const flow = random();
   const fake = new Fake({
-    [`/repos/you/t${id}/actions/runs/${id}/jobs?per_page=100`]: {
+    [`/repos/you/t${id}/actions/runs/${id}/jobs?per_page=100&page=1`]: {
       'jobs': [{ 'conclusion': 'success', 'steps': [] }]
     },
     [`/repos/you/t${id}/actions/runs/${id}`]: { 'head_branch': 'master', 'workflow_id': flow },
@@ -166,7 +166,7 @@ it('denies recovery when there is no previous run', async () => {
   const id = random();
   const flow = random();
   const fake = new Fake({
-    [`/repos/p/n${id}/actions/runs/${id}/jobs?per_page=100`]: {
+    [`/repos/p/n${id}/actions/runs/${id}/jobs?per_page=100&page=1`]: {
       'jobs': [{ 'conclusion': 'success', 'steps': [] }]
     },
     [`/repos/p/n${id}/actions/runs/${id}`]: { 'head_branch': 'main', 'workflow_id': flow },
@@ -183,7 +183,7 @@ it('denies recovery when there is no previous run', async () => {
 it('denies recovery when the run itself failed', async () => {
   const id = random();
   const fake = new Fake({
-    [`/repos/k/m${id}/actions/runs/${id}/jobs?per_page=100`]: {
+    [`/repos/k/m${id}/actions/runs/${id}/jobs?per_page=100&page=1`]: {
       'jobs': [{ 'conclusion': 'failure', 'steps': [] }]
     }
   });
