@@ -26,10 +26,24 @@ class Run {
     this.#id = id;
   }
   async failed() {
-    const { jobs } = await this.#repo.json(`/actions/runs/${this.#id}/jobs?per_page=100`);
-    return jobs.
-      flatMap((job) => [job, ...job.steps]).
-      some((item) => ['failure', 'timed_out'].includes(item.conclusion));
+    const size = 100;
+    let page = 1;
+    let more = true;
+    while (more) {
+      const { jobs } = await this.#repo.json(
+        `/actions/runs/${this.#id}/jobs?per_page=${size}&page=${page}`
+      );
+      if (
+        jobs.
+          flatMap((job) => [job, ...job.steps]).
+          some((item) => ['failure', 'timed_out'].includes(item.conclusion))
+      ) {
+        return true;
+      }
+      more = jobs.length === size;
+      page += 1;
+    }
+    return false;
   }
   async seconds() {
     const run = await this.#repo.json(`/actions/runs/${this.#id}`);

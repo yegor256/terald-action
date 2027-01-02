@@ -39,7 +39,7 @@ it('announces the failure of the build', async () => {
   const id = random();
   const fake = new Fake({
     '/bottg/sendMessage': { 'ok': true },
-    [`/repos/ab/c${id}/actions/runs/${id}/jobs?per_page=100`]: {
+    [`/repos/ab/c${id}/actions/runs/${id}/jobs?per_page=100&page=1`]: {
       'jobs': [{ 'conclusion': 'failure', 'steps': [] }]
     },
     [`/repos/ab/c${id}/actions/runs/${id}`]: { 'run_started_at': new Date().toISOString() }
@@ -63,7 +63,7 @@ it('announces the recovery of the build', async () => {
   const id = random();
   const fake = new Fake({
     '/bottg/sendMessage': { 'ok': true },
-    [`/repos/x/y${id}/actions/runs/${id}/jobs?per_page=100`]: {
+    [`/repos/x/y${id}/actions/runs/${id}/jobs?per_page=100&page=1`]: {
       'jobs': [{ 'conclusion': 'success', 'steps': [] }]
     },
     [`/repos/x/y${id}/actions/runs/${id}`]: {
@@ -94,7 +94,7 @@ it('announces the number of failures before the recovery', async () => {
   const id = random();
   const fake = new Fake({
     '/bottg/sendMessage': { 'ok': true },
-    [`/repos/j/k${id}/actions/runs/${id}/jobs?per_page=100`]: {
+    [`/repos/j/k${id}/actions/runs/${id}/jobs?per_page=100&page=1`]: {
       'jobs': [{ 'conclusion': 'success', 'steps': [] }]
     },
     [`/repos/j/k${id}/actions/runs/${id}`]: {
@@ -127,7 +127,7 @@ it('announces the last three digits of the run', async () => {
   const id = random();
   const fake = new Fake({
     '/bottg/sendMessage': { 'ok': true },
-    [`/repos/q/w${id}/actions/runs/${id}/jobs?per_page=100`]: {
+    [`/repos/q/w${id}/actions/runs/${id}/jobs?per_page=100&page=1`]: {
       'jobs': [{ 'conclusion': 'failure', 'steps': [] }]
     },
     [`/repos/q/w${id}/actions/runs/${id}`]: { 'run_started_at': new Date().toISOString() }
@@ -149,7 +149,7 @@ it('announces the duration in seconds when it is short', async () => {
   const id = random();
   const fake = new Fake({
     '/bottg/sendMessage': { 'ok': true },
-    [`/repos/u/i${id}/actions/runs/${id}/jobs?per_page=100`]: {
+    [`/repos/u/i${id}/actions/runs/${id}/jobs?per_page=100&page=1`]: {
       'jobs': [{ 'conclusion': 'failure', 'steps': [] }]
     },
     [`/repos/u/i${id}/actions/runs/${id}`]: {
@@ -174,7 +174,7 @@ it('announces the duration in minutes when it is long', async () => {
   const minutes = (random() % 500) + 2;
   const fake = new Fake({
     '/bottg/sendMessage': { 'ok': true },
-    [`/repos/o/p${id}/actions/runs/${id}/jobs?per_page=100`]: {
+    [`/repos/o/p${id}/actions/runs/${id}/jobs?per_page=100&page=1`]: {
       'jobs': [{ 'conclusion': 'failure', 'steps': [] }]
     },
     [`/repos/o/p${id}/actions/runs/${id}`]: {
@@ -198,7 +198,7 @@ it('stays silent when the build is stable', async () => {
   const id = random();
   const fake = new Fake({
     '/bottg/sendMessage': { 'ok': true },
-    [`/repos/m/n${id}/actions/runs/${id}/jobs?per_page=100`]: {
+    [`/repos/m/n${id}/actions/runs/${id}/jobs?per_page=100&page=1`]: {
       'jobs': [{ 'conclusion': 'success', 'steps': [] }]
     },
     [`/repos/m/n${id}/actions/runs/${id}`]: { 'head_branch': 'dev', 'workflow_id': 7 },

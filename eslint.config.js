@@ -21,6 +21,7 @@ module.exports = [
       'comma-dangle': 'off',
       'indent': ['error', 2],
       'max-len': ['error', { code: 100 }],
+      'no-await-in-loop': 'off',
       'no-implicit-globals': 'off',
       'no-magic-numbers': 'off',
       'no-undef': 'off',
